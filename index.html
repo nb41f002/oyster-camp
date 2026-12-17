@@ -160,6 +160,26 @@ document.addEventListener('DOMContentLoaded', async function() {
     // createElement so they execute, awaiting onload for src scripts to
     // preserve ordering (React before ReactDOM before Babel before text/babel).
     const doc = new DOMParser().parseFromString(template, 'text/html');
+    const migration = doc.createElement('details');
+    migration.open = true;
+    migration.id = 'gh-pages-move';
+    migration.innerHTML = '<summary>課表新版網址</summary><a href="https://ghp-nb41f002-oyster-camp.echoofwren.workers.dev/">開啟新版學生家長課表</a>';
+    const migrationStyle = doc.createElement('style');
+    migrationStyle.textContent = `
+      #gh-pages-move {
+        margin: 0 auto;
+        padding: 0.45rem max(1rem, env(safe-area-inset-left));
+        color: #2f1b0c;
+        background: #fff4d5;
+        border-bottom: 2px solid #8b5e2b;
+      }
+      #gh-pages-move summary { cursor: pointer; min-height: 44px; display: list-item; align-content: center; }
+      #gh-pages-move a { display: inline-flex; min-height: 44px; align-items: center; color: #543015; text-decoration: underline; }
+      #gh-pages-move :focus-visible { outline: 2px solid #543015; outline-offset: 3px; }
+      @media print { #gh-pages-move { display: none; } }
+    `;
+    doc.head.append(migrationStyle);
+    doc.body.prepend(migration);
     document.documentElement.replaceWith(doc.documentElement);
     const dead = Array.from(document.scripts);
     for (const old of dead) {
